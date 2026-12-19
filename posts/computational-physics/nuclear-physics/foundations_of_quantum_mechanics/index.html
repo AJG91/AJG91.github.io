@@ -1,0 +1,496 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.27.3 by Michael Rose
+  Copyright 2013-2025 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Foundations of Quantum Mechanics - AJG’s Homepage</title>
+<meta name="description" content="Hello everyone! I wanted to start writing some posts on nuclear physics since this is what I specialized in. I am a bit rusty so I’m hoping to get some good review sessions in and maybe some deeper understanding of the material that I may have missed the first time I saw it. Hope ya’ll enjoy!  This week we will discuss the mathematical foundations of quantum mechanics, beginning with Hilbert spaces and the representation of quantum states. We then examine inner products, linear operators, and their spectral properties before establishing how the Hamiltonian governs the time evolution of quantum systems through the Schrödinger equation.  There is much more to the fundamentals of quantum mechanics than what I present here. I only chose topics that will be relevant to the material I want to go over moving forward. For a more complete overview see [3,3,3].  Hilbert Spaces and Quantum States In quantum mechanics, the pure state of a physical system is represented by a vector in a Hilbert space $\mathcal{H}$, which is a complete complex inner product space. A state vector is represented abstractly by a ket $\ket{\psi}$ and in position space as $\psi(x) = \inner{x}{\psi}$. Physical states are given by a ray, which is a one-dimensional subspace, as opposed to a single unique state since they produce the same measurable quantities. In other words, physical states are invariant under global phase transformations $\ket{\psi} \, \rightarrow \, e^{i \theta} \ket{\psi}$.  Moving forward, the following notation will be used: $*$ denotes the complex conjugate and $\dagger$ the adjoint.  Inner Products, Norms, and Orthogonality The inner product provides the geometric structure of the Hilbert space and establishes the mathematical framework for normalization, orthogonality, and probability amplitudes. In the position-space representation for a 1D particle, the inner product and its norm are given by  [\inner{\psi}{\phi} = \int_{\R} \psi^*(x) \phi(x) \, dx, \qquad \norm{\psi}^2 = \inner{\psi}{\psi}. \label{eq:inner} \tag{1}]  It satisfies the following properties:     $\inner{\phi}{\psi} = \inner{\psi}{\phi}^* \quad$ (conjugate symmetry)   $\inner{\psi}{a \phi + b \chi} = a \inner{\psi}{\phi} + b \inner{\psi}{\chi} \quad$ (linearity)   $\inner{\psi}{\psi} &gt; 0 \quad$ (positive definiteness, $\psi \ne 0$)   If the state is normalized, the inner product becomes  [\inner{\psi}{\psi} = \int_{\R} \abs{\psi(x)}^2 \, dx = 1. \label{eq:normalization} \tag{2}]  Here, $\abs{\psi(x)}^2$ is a probability density while $\abs{\psi(x)}^2 \, dx$ describes the probability of finding the particle within some infinitesimal interval. For a finite interval,  [P(a \leq X \leq b) = \int^b_a \abs{\psi(x)}^2 \, dx. \label{eq:probability} \tag{3}]  If the inner product between two states is zero, i.e., $\inner{\phi}{\psi} = 0$, the states are orthogonal. For a family of orthonormal functions, $\inner{\phi_n}{\phi_m} = \kdelta{n}{m}$. In a finite-dimensional Hilbert space with an orthonormal basis, the inner product is given by $u^\dagger v = \sum_n u^*_n v_n$.  Linear Operators and Physical Observables Having established the mathematical structure of quantum states, we now introduce linear operators as a means of transforming states and representing physical observables. A linear operator $A$ maps state vectors into $\mathcal{H}$. It satisfies the linearity property  [A (a \psi + b \phi) = a A \psi + b A \phi.]  For an unbounded operator, both the action and a dense domain $\dom(A)\subset\Hil$ where that action is defined is needed to uniquely specify the operator. Its adjoint $A^\dagger$ satisfies the following  [\inner{\psi}{A\phi} = \inner{\psi A^\dagger}{\phi}, \qquad \phi\in\dom(A), \quad \psi\in\dom(A^\dagger).]  A densely defined operator $A$ is symmetric if $\inner{\psi}{A\phi} = \inner{A\psi}{\phi}$ for $\psi,\phi\in\dom(A)$. In this case the domain of $A$ is a subset of the domain of $A^\dagger$, i.e., $\dom(A) \subseteq \dom(A^\dagger)$. A symmetric operator is self-adjoint if additionally $A = A^\dagger$, which means that their domains are equal, i.e., $\dom(A) = \dom(A^\dagger)$. When considering a finite-dimensional Hilbert space, symmetry and self-adjointness are equivalent, thus $A$ is Hermitian.  For normalized states which belong to the domain of the operator, the expectation value of an observable is defined as  [\langle A \rangle_\psi = \inner{\psi}{A \psi}. \label{eq:expectation} \tag{4}]  If $A$ is symmetric  [\langle A \rangle^*\psi = \langle A \rangle\psi,]  which means that the expectation value is real. If $A$ is additionally self-adjoint, its entire spectrum is real and $A$ has a spectral decomposition. This ensures that the possible measurement outcomes and their probabilities are well-defined. More importantly, all physical observables are represented by self-adjoint operators.  Eigenvalues and Eigenstates The physical significance of self-adjoint operators becomes particularly apparent through their spectral properties. We begin by examining their eigenvalues and corresponding eigenstates. When an operator $A$ acts on one of its eigenvectors $\ket{\psi_n}$, where $\ket{\psi_n} \neq 0$, the result is the same eigenvector multiplied by its corresponding eigenvalue $a_n$:  [A\ket{\psi_n} = a_n \ket{\psi_n}. \label{eq:eigenvalue} \tag{5}]  If $A$ is symmetric, then  [a_n \norm{\psi_n}^2 = \inner{\psi_n}{A\psi_n} = \inner{A\psi_n}{\psi_n} = a_n^*\norm{\psi_n}^2. \label{eq:eigenvalue_reality} \tag{6}]  From here, we see that  [(a_n - a_n^*) \norm{\psi_n}^2 = 0, \label{eq:real_eigenvalues} \tag{7}]  and since $\norm{\psi_n}^2 &gt; 0$, then $a_n = a_n^*$. It follows that all eigenvalues of a symmetric operator are real.  Consider a symmetric operator $A$ with two eigenvectors $\ket{\psi_m}$ and $\ket{\psi_n}$ satisfying  [\begin{aligned} A\ket{\psi_m} ={}&amp; a_m\ket{\psi_m},  A\ket{\psi_n} ={}&amp; a_n\ket{\psi_n}. \end{aligned}]  Using the eigenvalue equation, we can evaluate the inner product as follows:  [\inner{\psi_n}{A\psi_m} = a_m \inner{\psi_n}{\psi_m}]  By symmetry,  [\begin{aligned} \inner{\psi_n}{A\psi_m} ={}&amp; \inner{A\psi_n}{\psi_m}  ={}&amp; a_n^* \inner{\psi_n}{\psi_m},  ={}&amp; a_n \inner{\psi_n}{\psi_m}, \end{aligned}]  where the last equality follows from the fact that the eigenvalues of a symmetric operator are real. Equating both expression yields  [(a_m - a_n)\inner{\psi_n}{\psi_m} = 0.]  For $a_m \neq a_n$, it follows that  [\inner{\psi_n}{\psi_m} = 0.]  Thus, eigenvectors of a symmetric operator corresponding to distinct eigenvalues are orthogonal.  In a degenerate eigenspace, orthogonal vectors can be constructed using orthonormalization methods such as the Gram-Schmidt process. In a finite-dimensional Hilbert space, the spectral theorem guarantees that every self-adjoint operator admits a complete orthonormal basis of eigenvectors.  The Hamiltonian and Schrödinger Equation One of the most important equations in quantum mechanics is the Hamiltonian, which represents the total energy of a quantum system and generates its time evolution. The dynamics of a quantum system are governed by the time-dependent Schrödinger equation defined as  [i \hbar \frac{\partial}{\partial t} \ket{\Psi(t)} = \Ham \ket{\Psi(t)}. \label{eq:tdse} \tag{8}]  For a time-independent Hamiltonian, we introduce the following ansatz: $\ket{\Psi(t)} = a(t) \ket{\psi}$, where $\ket{\psi}$ is a nonzero, time-independent state vector. Substituting this into the time-dependent Schr&quot;odinger equation gives  [i \hbar \, a’(t) \ket{\psi} = a(t) \Ham \ket{\psi}.]  Assuming $a(t) \neq 0$, we rearrange the equation as follows  [\Ham \ket{\psi} = i \hbar \frac{a’(t)}{a(t)} \ket{\psi}.]  Since the left-hand side is time-independent, the factor on the right-hand side must be constant. We can define it as  [E = i \hbar \frac{a’(t)}{a(t)},]  which gives us the following first-order differential equation  [a’(t) = -i E a(t) / \hbar. \label{eq:diff_eq} \tag{9}]  Consequently, we obtain the energy eigenvalue equation  [\Ham \ket{\psi} = E \ket{\psi}, \label{eq:tise} \tag{10}]  which is known as the time-independent Schrödinger equation. Since $\Ham$ is self-adjoint, $E$ is real. Solving $\text{Eq.}~\eqref{eq:diff_eq}$ subject to the initial condition $a(0)=1$ and substituting the solution back into the ansatz yields  [\ket{\Psi(t)} = e^{-iEt/\hbar} \ket{\psi(0)}.]  This equation describes how stationary states evolve with time. The time dependence is contained entirely in a global phase factor, which leaves the probability distributions and expectation values of observables with no explicit time dependence unchanged.  Summary In this post, we have discussed the Hilbert space formulation of quantum mechanics, in which pure physical states are represented by rays in a Hilbert space and physical observables are represented by self-adjoint operators. We introduced the inner product and discussed how it defines the norm and orthogonality of quantum states. We also examined how the spectral properties of observables provide the mathematical framework for quantum measurements. We then introduced the time-dependent Schrödinger equation and discussed how it governs the time evolution of quantum states. Finally, we showed how the energy eigenstates of a time-independent Hamiltonian evolve through a global phase factor, leaving their physical properties unchanged.  A PDF version of this post can be found in Ch. 1 of my computational nuclear physics notes. Feel free to reach out if you have any questions about what we covered this week. Next time we will compute the energy eigenvalues of the one-dimensional harmonic oscillator using a finite basis expansion. Stay tuned!  [1] Nouredine Zettili, Quantum Mechanics: Concepts and Applications, 2022.  [2] J. J. Sakurai &amp; Jim Napolitano, Modern Quantum Mechanics, 2020. DOI: 10.1017/9781108587280. [3] R. Shankar, Principles of Quantum Mechanics, 1994. DOI: 10.1007/978-1-4757-0576-8. ⬅ Back to Home">
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AJG&#39;s Homepage">
+<meta property="og:title" content="Foundations of Quantum Mechanics">
+<meta property="og:url" content="https://ajg91.github.io//posts/computational-physics/nuclear-physics/foundations_of_quantum_mechanics/">
+
+
+  <meta property="og:description" content="Hello everyone! I wanted to start writing some posts on nuclear physics since this is what I specialized in. I am a bit rusty so I’m hoping to get some good review sessions in and maybe some deeper understanding of the material that I may have missed the first time I saw it. Hope ya’ll enjoy!  This week we will discuss the mathematical foundations of quantum mechanics, beginning with Hilbert spaces and the representation of quantum states. We then examine inner products, linear operators, and their spectral properties before establishing how the Hamiltonian governs the time evolution of quantum systems through the Schrödinger equation.  There is much more to the fundamentals of quantum mechanics than what I present here. I only chose topics that will be relevant to the material I want to go over moving forward. For a more complete overview see [3,3,3].  Hilbert Spaces and Quantum States In quantum mechanics, the pure state of a physical system is represented by a vector in a Hilbert space $\mathcal{H}$, which is a complete complex inner product space. A state vector is represented abstractly by a ket $\ket{\psi}$ and in position space as $\psi(x) = \inner{x}{\psi}$. Physical states are given by a ray, which is a one-dimensional subspace, as opposed to a single unique state since they produce the same measurable quantities. In other words, physical states are invariant under global phase transformations $\ket{\psi} \, \rightarrow \, e^{i \theta} \ket{\psi}$.  Moving forward, the following notation will be used: $*$ denotes the complex conjugate and $\dagger$ the adjoint.  Inner Products, Norms, and Orthogonality The inner product provides the geometric structure of the Hilbert space and establishes the mathematical framework for normalization, orthogonality, and probability amplitudes. In the position-space representation for a 1D particle, the inner product and its norm are given by  [\inner{\psi}{\phi} = \int_{\R} \psi^*(x) \phi(x) \, dx, \qquad \norm{\psi}^2 = \inner{\psi}{\psi}. \label{eq:inner} \tag{1}]  It satisfies the following properties:     $\inner{\phi}{\psi} = \inner{\psi}{\phi}^* \quad$ (conjugate symmetry)   $\inner{\psi}{a \phi + b \chi} = a \inner{\psi}{\phi} + b \inner{\psi}{\chi} \quad$ (linearity)   $\inner{\psi}{\psi} &gt; 0 \quad$ (positive definiteness, $\psi \ne 0$)   If the state is normalized, the inner product becomes  [\inner{\psi}{\psi} = \int_{\R} \abs{\psi(x)}^2 \, dx = 1. \label{eq:normalization} \tag{2}]  Here, $\abs{\psi(x)}^2$ is a probability density while $\abs{\psi(x)}^2 \, dx$ describes the probability of finding the particle within some infinitesimal interval. For a finite interval,  [P(a \leq X \leq b) = \int^b_a \abs{\psi(x)}^2 \, dx. \label{eq:probability} \tag{3}]  If the inner product between two states is zero, i.e., $\inner{\phi}{\psi} = 0$, the states are orthogonal. For a family of orthonormal functions, $\inner{\phi_n}{\phi_m} = \kdelta{n}{m}$. In a finite-dimensional Hilbert space with an orthonormal basis, the inner product is given by $u^\dagger v = \sum_n u^*_n v_n$.  Linear Operators and Physical Observables Having established the mathematical structure of quantum states, we now introduce linear operators as a means of transforming states and representing physical observables. A linear operator $A$ maps state vectors into $\mathcal{H}$. It satisfies the linearity property  [A (a \psi + b \phi) = a A \psi + b A \phi.]  For an unbounded operator, both the action and a dense domain $\dom(A)\subset\Hil$ where that action is defined is needed to uniquely specify the operator. Its adjoint $A^\dagger$ satisfies the following  [\inner{\psi}{A\phi} = \inner{\psi A^\dagger}{\phi}, \qquad \phi\in\dom(A), \quad \psi\in\dom(A^\dagger).]  A densely defined operator $A$ is symmetric if $\inner{\psi}{A\phi} = \inner{A\psi}{\phi}$ for $\psi,\phi\in\dom(A)$. In this case the domain of $A$ is a subset of the domain of $A^\dagger$, i.e., $\dom(A) \subseteq \dom(A^\dagger)$. A symmetric operator is self-adjoint if additionally $A = A^\dagger$, which means that their domains are equal, i.e., $\dom(A) = \dom(A^\dagger)$. When considering a finite-dimensional Hilbert space, symmetry and self-adjointness are equivalent, thus $A$ is Hermitian.  For normalized states which belong to the domain of the operator, the expectation value of an observable is defined as  [\langle A \rangle_\psi = \inner{\psi}{A \psi}. \label{eq:expectation} \tag{4}]  If $A$ is symmetric  [\langle A \rangle^*\psi = \langle A \rangle\psi,]  which means that the expectation value is real. If $A$ is additionally self-adjoint, its entire spectrum is real and $A$ has a spectral decomposition. This ensures that the possible measurement outcomes and their probabilities are well-defined. More importantly, all physical observables are represented by self-adjoint operators.  Eigenvalues and Eigenstates The physical significance of self-adjoint operators becomes particularly apparent through their spectral properties. We begin by examining their eigenvalues and corresponding eigenstates. When an operator $A$ acts on one of its eigenvectors $\ket{\psi_n}$, where $\ket{\psi_n} \neq 0$, the result is the same eigenvector multiplied by its corresponding eigenvalue $a_n$:  [A\ket{\psi_n} = a_n \ket{\psi_n}. \label{eq:eigenvalue} \tag{5}]  If $A$ is symmetric, then  [a_n \norm{\psi_n}^2 = \inner{\psi_n}{A\psi_n} = \inner{A\psi_n}{\psi_n} = a_n^*\norm{\psi_n}^2. \label{eq:eigenvalue_reality} \tag{6}]  From here, we see that  [(a_n - a_n^*) \norm{\psi_n}^2 = 0, \label{eq:real_eigenvalues} \tag{7}]  and since $\norm{\psi_n}^2 &gt; 0$, then $a_n = a_n^*$. It follows that all eigenvalues of a symmetric operator are real.  Consider a symmetric operator $A$ with two eigenvectors $\ket{\psi_m}$ and $\ket{\psi_n}$ satisfying  [\begin{aligned} A\ket{\psi_m} ={}&amp; a_m\ket{\psi_m},  A\ket{\psi_n} ={}&amp; a_n\ket{\psi_n}. \end{aligned}]  Using the eigenvalue equation, we can evaluate the inner product as follows:  [\inner{\psi_n}{A\psi_m} = a_m \inner{\psi_n}{\psi_m}]  By symmetry,  [\begin{aligned} \inner{\psi_n}{A\psi_m} ={}&amp; \inner{A\psi_n}{\psi_m}  ={}&amp; a_n^* \inner{\psi_n}{\psi_m},  ={}&amp; a_n \inner{\psi_n}{\psi_m}, \end{aligned}]  where the last equality follows from the fact that the eigenvalues of a symmetric operator are real. Equating both expression yields  [(a_m - a_n)\inner{\psi_n}{\psi_m} = 0.]  For $a_m \neq a_n$, it follows that  [\inner{\psi_n}{\psi_m} = 0.]  Thus, eigenvectors of a symmetric operator corresponding to distinct eigenvalues are orthogonal.  In a degenerate eigenspace, orthogonal vectors can be constructed using orthonormalization methods such as the Gram-Schmidt process. In a finite-dimensional Hilbert space, the spectral theorem guarantees that every self-adjoint operator admits a complete orthonormal basis of eigenvectors.  The Hamiltonian and Schrödinger Equation One of the most important equations in quantum mechanics is the Hamiltonian, which represents the total energy of a quantum system and generates its time evolution. The dynamics of a quantum system are governed by the time-dependent Schrödinger equation defined as  [i \hbar \frac{\partial}{\partial t} \ket{\Psi(t)} = \Ham \ket{\Psi(t)}. \label{eq:tdse} \tag{8}]  For a time-independent Hamiltonian, we introduce the following ansatz: $\ket{\Psi(t)} = a(t) \ket{\psi}$, where $\ket{\psi}$ is a nonzero, time-independent state vector. Substituting this into the time-dependent Schr&quot;odinger equation gives  [i \hbar \, a’(t) \ket{\psi} = a(t) \Ham \ket{\psi}.]  Assuming $a(t) \neq 0$, we rearrange the equation as follows  [\Ham \ket{\psi} = i \hbar \frac{a’(t)}{a(t)} \ket{\psi}.]  Since the left-hand side is time-independent, the factor on the right-hand side must be constant. We can define it as  [E = i \hbar \frac{a’(t)}{a(t)},]  which gives us the following first-order differential equation  [a’(t) = -i E a(t) / \hbar. \label{eq:diff_eq} \tag{9}]  Consequently, we obtain the energy eigenvalue equation  [\Ham \ket{\psi} = E \ket{\psi}, \label{eq:tise} \tag{10}]  which is known as the time-independent Schrödinger equation. Since $\Ham$ is self-adjoint, $E$ is real. Solving $\text{Eq.}~\eqref{eq:diff_eq}$ subject to the initial condition $a(0)=1$ and substituting the solution back into the ansatz yields  [\ket{\Psi(t)} = e^{-iEt/\hbar} \ket{\psi(0)}.]  This equation describes how stationary states evolve with time. The time dependence is contained entirely in a global phase factor, which leaves the probability distributions and expectation values of observables with no explicit time dependence unchanged.  Summary In this post, we have discussed the Hilbert space formulation of quantum mechanics, in which pure physical states are represented by rays in a Hilbert space and physical observables are represented by self-adjoint operators. We introduced the inner product and discussed how it defines the norm and orthogonality of quantum states. We also examined how the spectral properties of observables provide the mathematical framework for quantum measurements. We then introduced the time-dependent Schrödinger equation and discussed how it governs the time evolution of quantum states. Finally, we showed how the energy eigenstates of a time-independent Hamiltonian evolve through a global phase factor, leaving their physical properties unchanged.  A PDF version of this post can be found in Ch. 1 of my computational nuclear physics notes. Feel free to reach out if you have any questions about what we covered this week. Next time we will compute the energy eigenvalues of the one-dimensional harmonic oscillator using a finite basis expansion. Stay tuned!  [1] Nouredine Zettili, Quantum Mechanics: Concepts and Applications, 2022.  [2] J. J. Sakurai &amp; Jim Napolitano, Modern Quantum Mechanics, 2020. DOI: 10.1017/9781108587280. [3] R. Shankar, Principles of Quantum Mechanics, 1994. DOI: 10.1007/978-1-4757-0576-8. ⬅ Back to Home">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-18T00:00:00-08:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://ajg91.github.io//posts/computational-physics/nuclear-physics/foundations_of_quantum_mechanics/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="AJG's Homepage Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'none'
+  }
+};
+</script>
+
+<!-- 2. Load custom LaTeX macros -->
+<script src="/assets/js/mathjax-macros.js"></script>
+
+<!-- 3. Load MathJax once -->
+<script
+  id="MathJax-script"
+  defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+  </head>
+
+  <body class="layout--post_with_date" dir="ltr">
+    <nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+        <a class="site-title" href="/">
+          AJG&#39;s Homepage
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >Posts</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/notes/"
+                
+                
+              >Notes</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/publications/"
+                
+                
+              >Publications</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/talks/"
+                
+                
+              >Talks</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/software/"
+                
+                
+              >Software</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/contact/"
+                
+                
+              >Contact Me</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+  
+    
+
+
+
+<nav class="breadcrumbs">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    
+    
+    
+      
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+
+          <meta itemprop="position" content="1" />
+        </li>
+        <span class="sep">/</span>
+      
+      
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/posts" itemprop="item"><span itemprop="name">Posts</span></a>
+          <meta itemprop="position" content="2" />
+        </li>
+        <span class="sep">/</span>
+      
+    
+      
+      
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/computational-physics" itemprop="item"><span itemprop="name">Computational physics</span></a>
+          <meta itemprop="position" content="3" />
+        </li>
+        <span class="sep">/</span>
+      
+    
+      
+      
+        
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a href="/nuclear-physics" itemprop="item"><span itemprop="name">Nuclear physics</span></a>
+          <meta itemprop="position" content="4" />
+        </li>
+        <span class="sep">/</span>
+      
+    
+      
+      
+        <li class="current">Foundations of Quantum Mechanics</li>
+      
+    
+  </ol>
+</nav>
+
+  
+
+
+<div id="main" role="main">
+  
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Foundations of Quantum Mechanics">
+    <meta itemprop="description" content="Hello everyone! I wanted to start writing some posts on nuclear physics since this is what I specialized in. I am a bit rusty so I’m hoping to get some good review sessions in and maybe some deeper understanding of the material that I may have missed the first time I saw it. Hope ya’ll enjoy!This week we will discuss the mathematical foundations of quantum mechanics, beginning with Hilbert spaces and the representation of quantum states. We then examine inner products, linear operators, and their spectral properties before establishing how the Hamiltonian governs the time evolution of quantum systems through the Schrödinger equation.There is much more to the fundamentals of quantum mechanics than what I present here. I only chose topics that will be relevant to the material I want to go over moving forward. For a more complete overview see [3,3,3].Hilbert Spaces and Quantum StatesIn quantum mechanics, the pure state of a physical system is represented by a vector in a Hilbert space $\mathcal{H}$, which is a complete complex inner product space. A state vector is represented abstractly by a ket $\ket{\psi}$ and in position space as $\psi(x) = \inner{x}{\psi}$. Physical states are given by a ray, which is a one-dimensional subspace, as opposed to a single unique state since they produce the same measurable quantities. In other words, physical states are invariant under global phase transformations $\ket{\psi} \, \rightarrow \, e^{i \theta} \ket{\psi}$.Moving forward, the following notation will be used: $*$ denotes the complex conjugate and $\dagger$ the adjoint.Inner Products, Norms, and OrthogonalityThe inner product provides the geometric structure of the Hilbert space and establishes the mathematical framework for normalization, orthogonality, and probability amplitudes. In the position-space representation for a 1D particle, the inner product and its norm are given by[\inner{\psi}{\phi} = \int_{\R} \psi^*(x) \phi(x) \, dx,\qquad\norm{\psi}^2 = \inner{\psi}{\psi}.\label{eq:inner}\tag{1}]It satisfies the following properties:  $\inner{\phi}{\psi} = \inner{\psi}{\phi}^* \quad$ (conjugate symmetry)  $\inner{\psi}{a \phi + b \chi} = a \inner{\psi}{\phi} + b \inner{\psi}{\chi} \quad$ (linearity)  $\inner{\psi}{\psi} &gt; 0 \quad$ (positive definiteness, $\psi \ne 0$)If the state is normalized, the inner product becomes[\inner{\psi}{\psi} = \int_{\R} \abs{\psi(x)}^2 \, dx = 1.\label{eq:normalization}\tag{2}]Here, $\abs{\psi(x)}^2$ is a probability density while $\abs{\psi(x)}^2 \, dx$ describes the probability of finding the particle within some infinitesimal interval. For a finite interval,[P(a \leq X \leq b) = \int^b_a \abs{\psi(x)}^2 \, dx.\label{eq:probability}\tag{3}]If the inner product between two states is zero, i.e., $\inner{\phi}{\psi} = 0$, the states are orthogonal. For a family of orthonormal functions, $\inner{\phi_n}{\phi_m} = \kdelta{n}{m}$. In a finite-dimensional Hilbert space with an orthonormal basis, the inner product is given by $u^\dagger v = \sum_n u^*_n v_n$.Linear Operators and Physical ObservablesHaving established the mathematical structure of quantum states, we now introduce linear operators as a means of transforming states and representing physical observables. A linear operator $A$ maps state vectors into $\mathcal{H}$. It satisfies the linearity property[A (a \psi + b \phi) = a A \psi + b A \phi.]For an unbounded operator, both the action and a dense domain $\dom(A)\subset\Hil$ where that action is defined is needed to uniquely specify the operator. Its adjoint $A^\dagger$ satisfies the following[\inner{\psi}{A\phi} = \inner{\psi A^\dagger}{\phi}, \qquad \phi\in\dom(A), \quad \psi\in\dom(A^\dagger).]A densely defined operator $A$ is symmetric if $\inner{\psi}{A\phi} = \inner{A\psi}{\phi}$ for $\psi,\phi\in\dom(A)$. In this case the domain of $A$ is a subset of the domain of $A^\dagger$, i.e., $\dom(A) \subseteq \dom(A^\dagger)$. A symmetric operator is self-adjoint if additionally $A = A^\dagger$, which means that their domains are equal, i.e., $\dom(A) = \dom(A^\dagger)$. When considering a finite-dimensional Hilbert space, symmetry and self-adjointness are equivalent, thus $A$ is Hermitian.For normalized states which belong to the domain of the operator, the expectation value of an observable is defined as[\langle A \rangle_\psi = \inner{\psi}{A \psi}.\label{eq:expectation}\tag{4}]If $A$ is symmetric[\langle A \rangle^*\psi = \langle A \rangle\psi,]which means that the expectation value is real. If $A$ is additionally self-adjoint, its entire spectrum is real and $A$ has a spectral decomposition. This ensures that the possible measurement outcomes and their probabilities are well-defined. More importantly, all physical observables are represented by self-adjoint operators.Eigenvalues and EigenstatesThe physical significance of self-adjoint operators becomes particularly apparent through their spectral properties. We begin by examining their eigenvalues and corresponding eigenstates. When an operator $A$ acts on one of its eigenvectors $\ket{\psi_n}$, where $\ket{\psi_n} \neq 0$, the result is the same eigenvector multiplied by its corresponding eigenvalue $a_n$:[A\ket{\psi_n} = a_n \ket{\psi_n}.\label{eq:eigenvalue}\tag{5}]If $A$ is symmetric, then[a_n \norm{\psi_n}^2 = \inner{\psi_n}{A\psi_n} = \inner{A\psi_n}{\psi_n} = a_n^*\norm{\psi_n}^2.\label{eq:eigenvalue_reality}\tag{6}]From here, we see that[(a_n - a_n^*) \norm{\psi_n}^2 = 0,\label{eq:real_eigenvalues}\tag{7}]and since $\norm{\psi_n}^2 &gt; 0$, then $a_n = a_n^*$. It follows that all eigenvalues of a symmetric operator are real.Consider a symmetric operator $A$ with two eigenvectors $\ket{\psi_m}$ and $\ket{\psi_n}$ satisfying[\begin{aligned}A\ket{\psi_m} ={}&amp; a_m\ket{\psi_m}, A\ket{\psi_n} ={}&amp; a_n\ket{\psi_n}.\end{aligned}]Using the eigenvalue equation, we can evaluate the inner product as follows:[\inner{\psi_n}{A\psi_m} = a_m \inner{\psi_n}{\psi_m}]By symmetry,[\begin{aligned}\inner{\psi_n}{A\psi_m} ={}&amp; \inner{A\psi_n}{\psi_m} ={}&amp; a_n^* \inner{\psi_n}{\psi_m}, ={}&amp; a_n \inner{\psi_n}{\psi_m},\end{aligned}]where the last equality follows from the fact that the eigenvalues of a symmetric operator are real. Equating both expression yields[(a_m - a_n)\inner{\psi_n}{\psi_m} = 0.]For $a_m \neq a_n$, it follows that[\inner{\psi_n}{\psi_m} = 0.]Thus, eigenvectors of a symmetric operator corresponding to distinct eigenvalues are orthogonal.In a degenerate eigenspace, orthogonal vectors can be constructed using orthonormalization methods such as the Gram-Schmidt process. In a finite-dimensional Hilbert space, the spectral theorem guarantees that every self-adjoint operator admits a complete orthonormal basis of eigenvectors.The Hamiltonian and Schrödinger EquationOne of the most important equations in quantum mechanics is the Hamiltonian, which represents the total energy of a quantum system and generates its time evolution. The dynamics of a quantum system are governed by the time-dependent Schrödinger equation defined as[i \hbar \frac{\partial}{\partial t} \ket{\Psi(t)} = \Ham \ket{\Psi(t)}.\label{eq:tdse}\tag{8}]For a time-independent Hamiltonian, we introduce the following ansatz: $\ket{\Psi(t)} = a(t) \ket{\psi}$, where $\ket{\psi}$ is a nonzero, time-independent state vector. Substituting this into the time-dependent Schr&quot;odinger equation gives[i \hbar \, a’(t) \ket{\psi} = a(t) \Ham \ket{\psi}.]Assuming $a(t) \neq 0$, we rearrange the equation as follows[\Ham \ket{\psi} = i \hbar \frac{a’(t)}{a(t)} \ket{\psi}.]Since the left-hand side is time-independent, the factor on the right-hand side must be constant. We can define it as[E = i \hbar \frac{a’(t)}{a(t)},]which gives us the following first-order differential equation[a’(t) = -i E a(t) / \hbar.\label{eq:diff_eq}\tag{9}]Consequently, we obtain the energy eigenvalue equation[\Ham \ket{\psi} = E \ket{\psi},\label{eq:tise}\tag{10}]which is known as the time-independent Schrödinger equation. Since $\Ham$ is self-adjoint, $E$ is real. Solving $\text{Eq.}~\eqref{eq:diff_eq}$ subject to the initial condition $a(0)=1$ and substituting the solution back into the ansatz yields[\ket{\Psi(t)} = e^{-iEt/\hbar} \ket{\psi(0)}.]This equation describes how stationary states evolve with time. The time dependence is contained entirely in a global phase factor, which leaves the probability distributions and expectation values of observables with no explicit time dependence unchanged.SummaryIn this post, we have discussed the Hilbert space formulation of quantum mechanics, in which pure physical states are represented by rays in a Hilbert space and physical observables are represented by self-adjoint operators. We introduced the inner product and discussed how it defines the norm and orthogonality of quantum states. We also examined how the spectral properties of observables provide the mathematical framework for quantum measurements. We then introduced the time-dependent Schrödinger equation and discussed how it governs the time evolution of quantum states. Finally, we showed how the energy eigenstates of a time-independent Hamiltonian evolve through a global phase factor, leaving their physical properties unchanged.A PDF version of this post can be found in Ch. 1 of my computational nuclear physics notes. Feel free to reach out if you have any questions about what we covered this week. Next time we will compute the energy eigenvalues of the one-dimensional harmonic oscillator using a finite basis expansion. Stay tuned![1] Nouredine Zettili, Quantum Mechanics: Concepts and Applications, 2022. [2] J. J. Sakurai &amp; Jim Napolitano, Modern Quantum Mechanics, 2020. DOI: 10.1017/9781108587280.[3] R. Shankar, Principles of Quantum Mechanics, 1994. DOI: 10.1007/978-1-4757-0576-8.⬅ Back to Home">
+    <meta itemprop="datePublished" content="2026-12-18T00:00:00-08:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://ajg91.github.io//posts/computational-physics/nuclear-physics/foundations_of_quantum_mechanics/" itemprop="url">Foundations of Quantum Mechanics
+</a>
+          </h1>
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+        <p class="post-date">December 18, 2026</p>
+
+
+<p>Hello everyone! I wanted to start writing some posts on nuclear physics since this is what I specialized in. I am a bit rusty so I’m hoping to get some good review sessions in and maybe some deeper understanding of the material that I may have missed the first time I saw it. Hope ya’ll enjoy!</p>
+
+<p>This week we will discuss the mathematical foundations of quantum mechanics, beginning with Hilbert spaces and the representation of quantum states. We then examine inner products, linear operators, and their spectral properties before establishing how the Hamiltonian governs the time evolution of quantum systems through the Schrödinger equation.</p>
+
+<p>There is much more to the fundamentals of quantum mechanics than what I present here. I only chose topics that will be relevant to the material I want to go over moving forward. For a more complete overview see <a class="citation" href="#zettili2022">[1,2,3]</a>.</p>
+
+<h2 id="hilbert-spaces-and-quantum-states">Hilbert Spaces and Quantum States</h2>
+<p>In quantum mechanics, the pure state of a physical system is represented by a vector in a Hilbert space $\mathcal{H}$, which is a complete complex inner product space. A state vector is represented abstractly by a ket $\ket{\psi}$ and in position space as $\psi(x) = \inner{x}{\psi}$. Physical states are given by a ray, which is a one-dimensional subspace, as opposed to a single unique state since they produce the same measurable quantities. In other words, physical states are invariant under global phase transformations $\ket{\psi} \, \rightarrow \, e^{i \theta} \ket{\psi}$.</p>
+
+<p>Moving forward, the following notation will be used: $*$ denotes the complex conjugate and $\dagger$ the adjoint.</p>
+
+<h2 id="inner-products-norms-and-orthogonality">Inner Products, Norms, and Orthogonality</h2>
+<p>The inner product provides the geometric structure of the Hilbert space and establishes the mathematical framework for normalization, orthogonality, and probability amplitudes. In the position-space representation for a 1D particle, the inner product and its norm are given by</p>
+
+\[\inner{\psi}{\phi} = \int_{\R} \psi^*(x) \phi(x) \, dx,
+\qquad
+\norm{\psi}^2 = \inner{\psi}{\psi}.
+\label{eq:inner}
+\tag{1}\]
+
+<p>It satisfies the following properties:</p>
+
+<ul>
+  <li>$\inner{\phi}{\psi} = \inner{\psi}{\phi}^* \quad$ (conjugate symmetry)</li>
+  <li>$\inner{\psi}{a \phi + b \chi} = a \inner{\psi}{\phi} + b \inner{\psi}{\chi} \quad$ (linearity)</li>
+  <li>$\inner{\psi}{\psi} &gt; 0 \quad$ (positive definiteness, $\psi \ne 0$)</li>
+</ul>
+
+<p>If the state is normalized, the inner product becomes</p>
+
+\[\inner{\psi}{\psi} = \int_{\R} \abs{\psi(x)}^2 \, dx = 1.
+\label{eq:normalization}
+\tag{2}\]
+
+<p>Here, $\abs{\psi(x)}^2$ is a probability density while $\abs{\psi(x)}^2 \, dx$ describes the probability of finding the particle within some infinitesimal interval. For a finite interval,</p>
+
+\[P(a \leq X \leq b) = \int^b_a \abs{\psi(x)}^2 \, dx.
+\label{eq:probability}
+\tag{3}\]
+
+<p>If the inner product between two states is zero, i.e., $\inner{\phi}{\psi} = 0$, the states are orthogonal. For a family of orthonormal functions, $\inner{\phi_n}{\phi_m} = \kdelta{n}{m}$. In a finite-dimensional Hilbert space with an orthonormal basis, the inner product is given by $u^\dagger v = \sum_n u^*_n v_n$.</p>
+
+<h2 id="linear-operators-and-physical-observables">Linear Operators and Physical Observables</h2>
+<p>Having established the mathematical structure of quantum states, we now introduce linear operators as a means of transforming states and representing physical observables. A linear operator $A$ maps state vectors into $\mathcal{H}$. It satisfies the linearity property</p>
+
+\[A (a \psi + b \phi) = a A \psi + b A \phi.\]
+
+<p>For an unbounded operator, both the action and a dense domain $\dom(A)\subset\Hil$ where that action is defined is needed to uniquely specify the operator. Its adjoint $A^\dagger$ satisfies the following</p>
+
+\[\inner{\psi}{A\phi} = \inner{\psi A^\dagger}{\phi}, \qquad \phi\in\dom(A), \quad \psi\in\dom(A^\dagger).\]
+
+<p>A densely defined operator $A$ is symmetric if $\inner{\psi}{A\phi} = \inner{A\psi}{\phi}$ for $\psi,\phi\in\dom(A)$. In this case the domain of $A$ is a subset of the domain of $A^\dagger$, i.e., $\dom(A) \subseteq \dom(A^\dagger)$. A symmetric operator is self-adjoint if additionally $A = A^\dagger$, which means that their domains are equal, i.e., $\dom(A) = \dom(A^\dagger)$. When considering a finite-dimensional Hilbert space, symmetry and self-adjointness are equivalent, thus $A$ is Hermitian.</p>
+
+<p>For normalized states which belong to the domain of the operator, the expectation value of an observable is defined as</p>
+
+\[\langle A \rangle_\psi = \inner{\psi}{A \psi}.
+\label{eq:expectation}
+\tag{4}\]
+
+<p>If $A$ is symmetric</p>
+
+\[\langle A \rangle^*_\psi = \langle A \rangle_\psi,\]
+
+<p>which means that the expectation value is real. If $A$ is additionally self-adjoint, its entire spectrum is real and $A$ has a spectral decomposition. This ensures that the possible measurement outcomes and their probabilities are well-defined. More importantly, all physical observables are represented by self-adjoint operators.</p>
+
+<h2 id="eigenvalues-and-eigenstates">Eigenvalues and Eigenstates</h2>
+<p>The physical significance of self-adjoint operators becomes particularly apparent through their spectral properties. We begin by examining their eigenvalues and corresponding eigenstates. When an operator $A$ acts on one of its eigenvectors $\ket{\psi_n}$, where $\ket{\psi_n} \neq 0$, the result is the same eigenvector multiplied by its corresponding eigenvalue $a_n$:</p>
+
+\[A\ket{\psi_n} = a_n \ket{\psi_n}.
+\label{eq:eigenvalue}
+\tag{5}\]
+
+<p>If $A$ is symmetric, then</p>
+
+\[a_n \norm{\psi_n}^2 = \inner{\psi_n}{A\psi_n} = \inner{A\psi_n}{\psi_n} = a_n^*\norm{\psi_n}^2.
+\label{eq:eigenvalue_reality}
+\tag{6}\]
+
+<p>From here, we see that</p>
+
+\[(a_n - a_n^*) \norm{\psi_n}^2 = 0,
+\label{eq:real_eigenvalues}
+\tag{7}\]
+
+<p>and since $\norm{\psi_n}^2 &gt; 0$, then $a_n = a_n^*$. It follows that all eigenvalues of a symmetric operator are real.</p>
+
+<p>Consider a symmetric operator $A$ with two eigenvectors $\ket{\psi_m}$ and $\ket{\psi_n}$ satisfying</p>
+
+\[\begin{aligned}
+A\ket{\psi_m} ={}&amp; a_m\ket{\psi_m}, \\
+A\ket{\psi_n} ={}&amp; a_n\ket{\psi_n}.
+\end{aligned}\]
+
+<p>Using the eigenvalue equation, we can evaluate the inner product as follows:</p>
+
+\[\inner{\psi_n}{A\psi_m} = a_m \inner{\psi_n}{\psi_m}\]
+
+<p>By symmetry,</p>
+
+\[\begin{aligned}
+\inner{\psi_n}{A\psi_m} ={}&amp; \inner{A\psi_n}{\psi_m} \\
+={}&amp; a_n^* \inner{\psi_n}{\psi_m}, \\
+={}&amp; a_n \inner{\psi_n}{\psi_m},
+\end{aligned}\]
+
+<p>where the last equality follows from the fact that the eigenvalues of a symmetric operator are real. Equating both expression yields</p>
+
+\[(a_m - a_n)\inner{\psi_n}{\psi_m} = 0.\]
+
+<p>For $a_m \neq a_n$, it follows that</p>
+
+\[\inner{\psi_n}{\psi_m} = 0.\]
+
+<p>Thus, eigenvectors of a symmetric operator corresponding to distinct eigenvalues are orthogonal.</p>
+
+<p>In a degenerate eigenspace, orthogonal vectors can be constructed using orthonormalization methods such as the Gram-Schmidt process. In a finite-dimensional Hilbert space, the spectral theorem guarantees that every self-adjoint operator admits a complete orthonormal basis of eigenvectors.</p>
+
+<h2 id="the-hamiltonian-and-schrödinger-equation">The Hamiltonian and Schrödinger Equation</h2>
+<p>One of the most important equations in quantum mechanics is the Hamiltonian, which represents the total energy of a quantum system and generates its time evolution. The dynamics of a quantum system are governed by the time-dependent Schrödinger equation defined as</p>
+
+\[i \hbar \frac{\partial}{\partial t} \ket{\Psi(t)} = \Ham \ket{\Psi(t)}.
+\label{eq:tdse}
+\tag{8}\]
+
+<p>For a time-independent Hamiltonian, we introduce the following ansatz: $\ket{\Psi(t)} = a(t) \ket{\psi}$, where $\ket{\psi}$ is a nonzero, time-independent state vector. Substituting this into the time-dependent Schr"odinger equation gives</p>
+
+\[i \hbar \, a'(t) \ket{\psi} = a(t) \Ham \ket{\psi}.\]
+
+<p>Assuming $a(t) \neq 0$, we rearrange the equation as follows</p>
+
+\[\Ham \ket{\psi} = i \hbar \frac{a'(t)}{a(t)} \ket{\psi}.\]
+
+<p>Since the left-hand side is time-independent, the factor on the right-hand side must be constant. We can define it as</p>
+
+\[E = i \hbar \frac{a'(t)}{a(t)},\]
+
+<p>which gives us the following first-order differential equation</p>
+
+\[a'(t) = -i E a(t) / \hbar.
+\label{eq:diff_eq}
+\tag{9}\]
+
+<p>Consequently, we obtain the energy eigenvalue equation</p>
+
+\[\Ham \ket{\psi} = E \ket{\psi},
+\label{eq:tise}
+\tag{10}\]
+
+<p>which is known as the time-independent Schrödinger equation. Since $\Ham$ is self-adjoint, $E$ is real. Solving $\text{Eq.}~\eqref{eq:diff_eq}$ subject to the initial condition $a(0)=1$ and substituting the solution back into the ansatz yields</p>
+
+\[\ket{\Psi(t)} = e^{-iEt/\hbar} \ket{\psi(0)}.\]
+
+<p>This equation describes how stationary states evolve with time. The time dependence is contained entirely in a global phase factor, which leaves the probability distributions and expectation values of observables with no explicit time dependence unchanged.</p>
+
+<h2 id="summary">Summary</h2>
+<p>In this post, we have discussed the Hilbert space formulation of quantum mechanics, in which pure physical states are represented by rays in a Hilbert space and physical observables are represented by self-adjoint operators. We introduced the inner product and discussed how it defines the norm and orthogonality of quantum states. We also examined how the spectral properties of observables provide the mathematical framework for quantum measurements. We then introduced the time-dependent Schrödinger equation and discussed how it governs the time evolution of quantum states. Finally, we showed how the energy eigenstates of a time-independent Hamiltonian evolve through a global phase factor, leaving their physical properties unchanged.</p>
+
+<p>A PDF version of this post can be found in Ch. 1 of my computational nuclear physics <a href="https://ajg91.github.io/assets/notes/computational-physics/nuclear-physics/main.pdf" title="nuclear-notes">notes</a>. Feel free to reach out if you have any questions about what we covered this week. Next time we will compute the energy eigenvalues of the one-dimensional harmonic oscillator using a finite basis expansion. Stay tuned!</p>
+
+<ol class="bibliography"><li><span id="zettili2022">[1] Nouredine Zettili, <i>Quantum Mechanics: Concepts and Applications</i>, 2022. </span></li>
+<li><span id="sakurai2020">[2] J. J. Sakurai &amp; Jim Napolitano, <i>Modern Quantum Mechanics</i>, 2020. DOI: 10.1017/9781108587280.</span></li>
+<li><span id="shankar1994">[3] R. Shankar, <i>Principles of Quantum Mechanics</i>, 1994. DOI: 10.1007/978-1-4757-0576-8.</span></li></ol>
+<p><a href="/" class="btn">⬅ Back to Home</a></p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-18T00:00:00-08:00">December 18, 2026</time></p>
+
+      </footer>
+
+      
+
+      
+  <nav class="pagination">
+    
+      <a href="/posts/computational-physics/plasma-physics/charged_particle_dynamics_numercal_results/" class="pagination--pager" title="Charged Particle Dynamics: Numerical Results">Previous</a>
+    
+    
+      <a href="#" class="pagination--pager disabled">Next</a>
+    
+  </nav>
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://ajg91.github.io/">AJG&#39;s Homepage</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
